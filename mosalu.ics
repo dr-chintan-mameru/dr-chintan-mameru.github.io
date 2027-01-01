@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mosalu Invitation//GU
+BEGIN:VEVENT
+UID:mosalu-20270215@invitation
+DTSTAMP:20270101T000000Z
+DTSTART:20270215T113000Z
+DTEND:20270215T143000Z
+SUMMARY:ડૉ. ચિંતનનું મોસાળું
+LOCATION:લક્ષ્મીવાડી પાર્ટી પ્લોટ\, પાલ હવેલી સામે\, હજીરા રોડ\, પાલ-અડાજણ\, સુરત
+URL:https://maps.app.goo.gl/dpjQFiDhxMShDrfU9
+END:VEVENT
+END:VCALENDAR
