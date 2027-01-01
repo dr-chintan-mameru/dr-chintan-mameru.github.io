@@ -56,14 +56,14 @@ h1 em{display:block;font-style:normal;color:#ffd257;font-size:clamp(50px,15.6vw,
 .stick{transform-box:fill-box;transform-origin:0 0;animation:beat .31s ease-in-out infinite alternate}
 @keyframes beat{to{transform:rotate(26deg)}}
 
-.ecg{position:absolute;left:50%;bottom:316px;width:100%;min-width:400px;max-width:760px;transform:translateX(-50%);overflow:visible}
+.ecg{position:relative;z-index:1;display:block;width:min(86vw,340px);height:auto;margin:8px auto 0;overflow:visible}
 .ecg use{fill:none;stroke-linejoin:round;stroke-linecap:round}
 .e0{stroke:#ffe9b8;stroke-width:2;opacity:.35}
 .e1{stroke:#fff6df;stroke-width:3.5;stroke-dasharray:26 100;stroke-dashoffset:26;filter:drop-shadow(0 0 7px #ffdf80);animation:trace 2.6s linear infinite}
 @keyframes trace{to{stroke-dashoffset:-100}}
-@media(max-height:740px){.ecg{bottom:254px;width:62%;max-width:240px;min-width:0}.sun{width:180px;height:180px;margin-left:-90px}}
+@media(max-height:740px){.ecg{width:min(62vw,240px)}.sun{width:180px;height:180px;margin-left:-90px}}
 
-@media(min-width:700px){.ecg{width:300px;min-width:0;bottom:312px}h1 em{font-size:80px}}
+@media(min-width:700px){.ecg{width:300px}h1 em{font-size:80px}}
 
 @media(max-height:600px){.ecg{display:none}}
 
