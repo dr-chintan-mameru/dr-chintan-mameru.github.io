@@ -33,6 +33,11 @@ small{display:block;font-size:16px;font-weight:700;color:var(--rani)}
 .lbl{display:block;margin-top:24px;padding:9px 24px 7px;border-radius:30px;background:var(--cream);color:var(--ink);font-weight:700;font-size:20px}
 button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .opened .leaf.l{transform:rotateY(-105deg)}.opened .leaf.r{transform:rotateY(105deg)}
+/* music on/off button (shown once the music starts, after the doors open) */
+.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--gold);background:rgba(61,15,69,.85);color:var(--gold);cursor:pointer;box-shadow:0 6px 18px #0007}
+.music[hidden]{display:none}
+.music svg{width:24px;height:24px}
+.music .off,.music.muted .on{display:none}.music.muted .off{display:inline}
 .opened button,.opened .toran{opacity:0;pointer-events:none}
 @keyframes pulse{50%{transform:scale(1.06)}}
 

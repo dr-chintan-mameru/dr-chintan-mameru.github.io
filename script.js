@@ -111,7 +111,15 @@ else $("walk2").classList.add("in");
 
 // doors
 var dr=$("doors");dr.hidden=false;document.body.classList.add("shut");scrollTo(0,0);
-$("open").onclick=function(){scrollTo(0,0);dr.classList.add("opened");document.body.classList.remove("shut");burst(W/2,H/2,70);setTimeout(function(){dr.hidden=true},1600)};
+$("open").onclick=function(){scrollTo(0,0);dr.classList.add("opened");document.body.classList.remove("shut");burst(W/2,H/2,70);setTimeout(function(){dr.hidden=true},1600);startMusic()};
+
+// music: starts when the doors are opened (phones allow sound only after a tap). If music.mp3 is missing, nothing shows.
+var mus=null,mb=$("music");
+function startMusic(){if(mus)return;try{mus=new Audio("music.mp3");mus.loop=true;mus.volume=0;var p=mus.play();
+ if(p&&p.then)p.then(function(){mb.hidden=false;var v=0,f=setInterval(function(){v=Math.min(.7,v+.05);mus.volume=v;if(v>=.7)clearInterval(f)},120)}).catch(function(){mus=null})}catch(e){mus=null}}
+function playMus(){var q=mus.play();if(q&&q.catch)q.catch(function(){})}
+mb.onclick=function(){if(!mus)return;if(mus.paused){playMus();mb.classList.remove("muted");mb.setAttribute("aria-label","સંગીત બંધ કરો")}else{mus.pause();mb.classList.add("muted");mb.setAttribute("aria-label","સંગીત ચાલુ કરો")}};
+document.addEventListener("visibilitychange",function(){if(!mus||mb.classList.contains("muted"))return;if(document.hidden)mus.pause();else playMus()});
 
 // countdown, 5:00 PM India time
 var T=Date.UTC(2027,1,15,11,30);
